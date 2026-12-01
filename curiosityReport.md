@@ -4,6 +4,10 @@ For my job, I've become familiar with using Azure Data Factory. Primarily, I use
 
 During this course, we've talked a lot about automation. This has led me to wonder what the pros and cons are between something like Azure Data Factory, and automation tools we use in our course (like Github Actions).
 
+## Experiments Conducted
+
+Luckilly, I have access to Azure for work, and have been able to become quite familiar with it. With this, I didn't fully conduct formal experiments. However, I did compare the processes to extract data via API and transform it. ADF's pipelines are far simpler and easier to setup. However, the tools while simple are more limiting.
+
 ## Questions To Be Answered:
 
 - Which is more cost effective?

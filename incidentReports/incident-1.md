@@ -14,64 +14,36 @@ For nearly an hour between 2 - 3 PM on 12/03/26, our users experienced this inci
 
 This incident affected 2 customers.
 
+## Timeline
+
+All times are UTC.
+
+- _2:15_ - I received a notification that the purchasing pizza functionality on my application had failed.
+- _2:20_ - I began testing it and as expected, received a 500 error. I began looking for solutions.
+- _2:30_ - I decided to try searching through the dev tools on my website, and looked at the error appearing.
+- _2:40_ - From here, I was able to spot the proper link to follow, which ended the chaos testing.
+- _2:45_ - I then tested my application, and confirmed it worked.
+
 ## Response
 
-> [!NOTE]
-> Who responded to the incident? When did they respond, and what did they do? Note any delays or obstacles to responding.
-
-```md
-**EXAMPLE**:
-
-After receiving a page at {XX:XX UTC}, {ON-CALL ENGINEER} came online at {XX:XX UTC} in {SYSTEM WHERE INCIDENT INFO IS CAPTURED}.
-
-This engineer did not have a background in the {AFFECTED SYSTEM} so a second alert was sent at {XX:XX UTC} to {ESCALATIONS ON-CALL ENGINEER} into the who came into the room at {XX:XX UTC}.
-```
+After receiving a page at through Grafana at roughly 2:15 PM. I (George) responded to the issue.
 
 ## Root cause
 
-> [!NOTE]
-> Note the final root cause of the incident, the thing identified that needs to change in order to prevent this class of incident from happening again.
-
-```md
-**EXAMPLE**:
-
-A bug in connection pool handling led to leaked connections under failure conditions, combined with lack of visibility into connection state.
-```
+The root cause was the chaos testing that was implemented.
 
 ## Resolution
 
-> [!NOTE]
-> Describe how the service was restored and the incident was deemed over. Detail how the service was successfully restored and you knew how what steps you needed to take to recovery.
-> Depending on the scenario, consider these questions: How could you improve time to mitigation? How could you have cut that time by half?
+The factory's error response, which the service passed through to the client and logged, included a URL for reporting the failure. Opening that URL told the factory to stop injecting failures. I confirmed recovery by:
 
-```md
-**EXAMPLE**:
-By Increasing the size of the BuildEng EC3 ASG to increase the number of nodes available to support the workload and reduce the likelihood of scheduling on oversubscribed nodes
-
-Disabled the Escalator autoscaler to prevent the cluster from aggressively scaling-down
-Reverting the Build Engineering scheduler to the previous version.
-```
+1. Placing a new order successfully.
+2. Watching the pizza failure metric go back to 0 and sales return on the Grafana dashboard.
+3. Seeing no further factory errors in the logs.
 
 ## Prevention
 
-> [!NOTE]
-> Now that you know the root cause, can you look back and see any other incidents that could have the same root cause? If yes, note what mitigation was attempted in those incidents and ask why this incident occurred again.
-
-```md
-**EXAMPLE**:
-
-This same root cause resulted in incidents HOT-13432, HOT-14932 and HOT-19452.
-```
+This was the first incident of this kind for this deployment, and no earlier incidents shared the same root cause. The application is fully dependent on the Pizza Factory, so any future outage there would cause the same symptoms.
 
 ## Action items
 
-> [!NOTE]
-> Describe the corrective action ordered to prevent this class of incident in the future. Note who is responsible and when they have to complete the work and where that work is being tracked.
-
-```md
-**EXAMPLE**:
-
-1. Manual auto-scaling rate limit put in place temporarily to limit failures
-1. Unit test and re-introduction of job rate limiting
-1. Introduction of a secondary mechanism to collect distributed rate information across cluster to guide scaling effects
-```
+1. Ensure that Grafana was working correctly. I believe the problems started at 2 PM, but it could've been earlier than that.

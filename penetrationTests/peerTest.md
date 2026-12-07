@@ -1,15 +1,75 @@
 # JWT Pizza Penetration Test Report
 
-## Peers
+## Participants
 
-- **Peer 1:** George Ames — https://pizza.tastypizzapie.click
-- **Peer 2:** Charles Clarke — https://pizza.charbar2.click
-
----
+- Charles Clarke
+- George Ames
 
 ## Self Attacks
 
-### Peer 1 (George Ames) — Self Attacks
+### Charles Clarke
+
+#### Attack 1: Weak Password Policy
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 2, 2026                                                                                                                                                                                                                                                                                                                                                                  |
+| Target         | pizza.charbar2.click                                                                                                                                                                                                                                                                                                                                                              |
+| Classification | Identification and Authentication Failures                                                                                                                                                                                                                                                                                                                                        |
+| Severity       | 1 (Low)                                                                                                                                                                                                                                                                                                                                                                           |
+| Description    | Registered a test account using a single-character password. The registration request returned HTTP 200, and I was able to successfully log in afterward. This demonstrates that the backend did not enforce a minimum password length, making accounts more susceptible to password attacks.                                                                                     |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                               |
+| Corrections    | Added backend validation requiring passwords to be at least eight characters long during registration and password updates. All 20 automated tests passed. Successfully deployed the changes through GitHub Actions and verified in production that single-character passwords now return HTTP 400 while valid passwords are accepted and normal login functionality still works. |
+
+#### Attack 2: Unauthorized Administrative Access
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Date           | December 2, 2026                                                                                                                                                                                                                                                                                                                                                               |
+| Target         | pizza.charbar2.click                                                                                                                                                                                                                                                                                                                                                           |
+| Classification | Broken Access Control                                                                                                                                                                                                                                                                                                                                                          |
+| Severity       | 0 (Unsuccessful in tests performed)                                                                                                                                                                                                                                                                                                                                            |
+| Description    | Attempted to access administrative functionality while logged in as a regular diner. The administrative interface was unavailable. Reviewed backend authorization controls and verified through automated integration tests that unauthenticated requests return HTTP 401 and non-admin requests return HTTP 403. Direct production API authorization verification is pending. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                            |
+| Corrections    | None identified. Existing backend authorization checks passed automated testing.                                                                                                                                                                                                                                                                                               |
+
+#### Attack 3: Session Reuse After Logout
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Date           | December 2, 2026                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Target         | pizza.charbar2.click                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Classification | Identification and Authentication Failures                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Severity       | 0 (Unsuccessful in tests performed)                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Description    | Tested session handling by logging into a diner account, accessing protected order functionality, and logging out. Burp Suite recorded successful authenticated requests and a successful logout response. Verified that authenticated functionality was inaccessible after logout. Existing automated integration tests also confirmed that revoked authentication tokens return HTTP 401. Direct production token revocation verification remains pending. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Corrections    | None identified. Existing session revocation logic passed automated integration testing.                                                                                                                                                                                                                                                                                                                                                                     |
+
+#### Attack 4: Input Validation and Injection Resistance
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 2, 2026                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Target         | pizza.charbar2.click                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Classification | Injection                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Severity       | 0 (Unsuccessful)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Description    | Tested SQL-sensitive input by registering an account with an apostrophe in the name. The application returned HTTP 200 and preserved the input correctly without producing a database error. Reviewed the addUser function in database.js and confirmed that it uses parameterized SQL queries rather than directly concatenating user input into SQL statements. No injection vulnerability was identified in the tested registration functionality. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Corrections    | None required. The existing parameterized query safely handles the tested input.                                                                                                                                                                                                                                                                                                                                                                      |
+
+#### Attack 5: Sensitive Information Disclosure
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Date           | December 2, 2026                                                                                                                                                                                                                                                                                                                                                                                             |
+| Target         | pizza.charbar2.click                                                                                                                                                                                                                                                                                                                                                                                         |
+| Classification | Mishandled Exceptions                                                                                                                                                                                                                                                                                                                                                                                        |
+| Severity       | 0 (Unsuccessful)                                                                                                                                                                                                                                                                                                                                                                                             |
+| Description    | Attempted to obtain sensitive internal information by submitting incorrect login credentials and requesting a nonexistent API endpoint. Both requests returned HTTP 404 with generic error messages. Neither response exposed credentials, database queries, stack traces, or internal file paths. The response headers disclosed the use of Express, but no significant sensitive information was obtained. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Corrections    | No significant vulnerability identified in the tested error responses.                                                                                                                                                                                                                                                                                                                                       |
+
+### George Ames
 
 #### Attack 1 — Brute force login
 
@@ -71,25 +131,71 @@
 | **Images**         | ![SQL injection baseline](images/George%20Images/self%20attacks/SqlInjection.png) ![SQL injection single quote](images/George%20Images/self%20attacks/SqlInjectionQuote.png) ![SQL injection always-true](images/George%20Images/self%20attacks/SqlInjectionOrTrue.png)                                                                                                                                                                                                                           |
 | **Corrections**    | None required; database queries are parameterized.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
-### Peer 2 (Charles Clarke) — Self Attacks
-
-_[Partner fills in 5 attack records here.]_
-
-#### Attack 1 — _[title]_
-
-#### Attack 2 — _[title]_
-
-#### Attack 3 — _[title]_
-
-#### Attack 4 — _[title]_
-
-#### Attack 5 — _[title]_
-
----
-
 ## Peer Attacks
 
-### Peer 1 (George) attacks on Peer 2 (Charles)
+### Charles attacking George
+
+#### Attack 1: Weak Password Policy
+
+| Item           | Result                                                                                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Date           | December 7, 2026                                                                                                                                                                                                         |
+| Target         | pizza.tastypizzapie.click                                                                                                                                                                                                |
+| Classification | Identification and Authentication Failures                                                                                                                                                                               |
+| Severity       | 1 (Low)                                                                                                                                                                                                                  |
+| Description    | Registered a test account using a single-character password. Burp Suite captured the registration request and an HTTP 200 response, demonstrating that the backend accepts passwords without enforcing a minimum length. |
+| Images         | N/A                                                                                                                                                                                                                      |
+| Corrections    | Recommended implementing backend password validation requiring a minimum of eight characters. Pending partner correction.                                                                                                |
+
+#### Attack 2: Unauthorized Franchise Access
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 7, 2026                                                                                                                                                                                                                                                                                                                                                                      |
+| Target         | pizza.tastypizzapie.click                                                                                                                                                                                                                                                                                                                                                             |
+| Classification | Broken Access Control                                                                                                                                                                                                                                                                                                                                                                 |
+| Severity       | 0 (Unsuccessful)                                                                                                                                                                                                                                                                                                                                                                      |
+| Description    | Attempted to access franchise management functionality while authenticated as a regular diner. The frontend displayed the public franchise advertisement instead of management controls. Inspected the GET /api/franchise request in Burp Suite, which returned HTTP 200 with basic franchise and store names and IDs. No sensitive information or elevated privileges were obtained. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                   |
+| Corrections    | None identified within the scope of this test.                                                                                                                                                                                                                                                                                                                                        |
+
+#### Attack 3: Session Invalidation After Logout
+
+| Item           | Result                                                                                                                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 7, 2026                                                                                                                                                                                                                                                 |
+| Target         | pizza.tastypizzapie.click                                                                                                                                                                                                                                        |
+| Classification | Identification and Authentication Failures                                                                                                                                                                                                                       |
+| Severity       | 0 (Unsuccessful)                                                                                                                                                                                                                                                 |
+| Description    | Logged in using a test diner account and monitored session handling through Burp Suite. Logging out returned HTTP 200 with a successful logout message. A subsequent request returned HTTP 401 Unauthorized. No continued authenticated access was demonstrated. |
+| Images         | N/A                                                                                                                                                                                                                                                              |
+| Corrections    | None identified within the scope of this test.                                                                                                                                                                                                                   |
+
+#### Attack 4: Business Logic and Order Validation
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 7, 2026                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Target         | pizza.tastypizzapie.click                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Classification | Insecure Design                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Severity       | 0 (Unsuccessful)                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Description    | Attempted to proceed to checkout without selecting a store or adding pizzas. The application prevented both invalid order configurations. Pizza quantities could only be increased through the interface, preventing negative quantities. However, removing pizzas required refreshing the page, which is a minor usability issue rather than a security vulnerability. Backend order validation was not independently verified. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Corrections    | No security corrections required within the scope of this test.                                                                                                                                                                                                                                                                                                                                                                  |
+
+#### Attack 5: Sensitive Information Disclosure
+
+| Item           | Result                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date           | December 7, 2026                                                                                                                                                                                                                                                                                                                                                          |
+| Target         | pizza.tastypizzapie.click                                                                                                                                                                                                                                                                                                                                                 |
+| Classification | Mishandled Exceptions                                                                                                                                                                                                                                                                                                                                                     |
+| Severity       | 1 (Low)                                                                                                                                                                                                                                                                                                                                                                   |
+| Description    | Attempted to log in using an incorrect password and a nonexistent email address. Both requests returned HTTP 404 with an unknown user message. However, both responses also exposed internal stack traces containing server file paths, function names, and source code line numbers. This information unnecessarily exposes internal application implementation details. |
+| Images         | N/A                                                                                                                                                                                                                                                                                                                                                                       |
+| Corrections    | Recommended removing stack traces from production HTTP responses and retaining detailed error information only in server-side logs. Pending partner correction.                                                                                                                                                                                                           |
+
+### George attacking Charles
 
 #### Attack 1 — Brute Force
 
@@ -151,35 +257,16 @@ _[Partner fills in 5 attack records here.]_
 | **Images**         | ![Clean error response](images/George%20Images/partner%20attacks/ErrorLeak.png)                                                                                                                                                                             |
 | **Corrections**    | None — errors do not leak internal details. Nice job!                                                                                                                                                                                                       |
 
----
-
-### Peer 2 (Charles) attacks on Peer 1 (George)
-
-#### Attack 1 — _[title]_
-
-#### Attack 2 — _[title]_
-
-#### Attack 3 — _[title]_
-
-#### Attack 4 — _[title]_
-
-#### Attack 5 — _[title]_
-
----
-
-## Summary of Learnings
+## Combined Summary of Learnings
 
 - What classes of vulnerability showed up most across both deployments?
+  **George:** I (George) found that neither of us had implemented the multiple authentication attempts feature. Of blocking it if a user tried to break in on multiple instances.
 
-  **Our answer:**
-
-  **Notes** I found that neither of us had implemented the multiple authentication attempts feature. Of blocking it if a user tried to break in on multiple instances.
+  **Charles:** Charlie noted that passwords should not be 1 character, and should have stronger requirements to prevent fraudulant logging in.
 
 - Which attacks succeeded, and what was the root cause?
 
-  **Our answer:**
-
-  **Notes** It was attacks on my (George's) website. I hadn't fully prepared my website for attacks.
+  **Our answer:** George's website was successfully attacked. Due to leaving his stack-trace leak open.
 
 - Which attacks were correctly blocked, and what defense stopped them?
 
@@ -187,10 +274,4 @@ _[Partner fills in 5 attack records here.]_
 
 - What did each of you change to harden your deployment?
 
-  **George:** I followed Charles advice and changed the single character password option.
-
-  **Charles:**
-
-- What would you do differently if you were securing a production app?
-
-  **Our answer:**
+  **Our answer:** We both changed our password requirements to require more than 1 character.

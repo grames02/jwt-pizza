@@ -163,17 +163,23 @@ _[Partner fills in 5 attack records here.]_
 
   **Our answer:**
 
+  **Notes** I found that neither of us had implemented the multiple authentication attempts feature. Of blocking it if a user tried to break in on multiple instances.
+
 - Which attacks succeeded, and what was the root cause?
 
   **Our answer:**
 
+  **Notes** It was attacks on my (George's) website. I hadn't fully prepared my website for attacks.
+
 - Which attacks were correctly blocked, and what defense stopped them?
 
-  **Our answer:**
+  **Our answer:** Charles did a good job of defending his website, and stopping the: stack-trace attack. While I had the stack-trace leak open (displaying important information), he had closed his.
 
 - What did each of you change to harden your deployment?
 
   **Our answer:**
+  - George: I followed Charles advice and changed the single character password option.
+  - Charles:
 
 - What would you do differently if you were securing a production app?
 

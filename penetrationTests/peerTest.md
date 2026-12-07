@@ -260,6 +260,7 @@
 ## Combined Summary of Learnings
 
 - What classes of vulnerability showed up most across both deployments?
+
   **George:** I (George) found that neither of us had implemented the multiple authentication attempts feature. Of blocking it if a user tried to break in on multiple instances.
 
   **Charles:** Charlie noted that passwords should not be 1 character, and should have stronger requirements to prevent fraudulant logging in.

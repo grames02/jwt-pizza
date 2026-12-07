@@ -1,13 +1,13 @@
 # JWT Pizza Penetration Test Report
 
-## Participants
+## Peers names
 
 - Charles Clarke
 - George Ames
 
-## Self Attacks
+## Self attacks
 
-### Charles Clarke
+### Peer 1: Charles Clarke
 
 #### Attack 1: Weak Password Policy
 
@@ -69,7 +69,7 @@
 | Images         | N/A                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Corrections    | No significant vulnerability identified in the tested error responses.                                                                                                                                                                                                                                                                                                                                       |
 
-### George Ames
+### Peer 2: George Ames
 
 #### Attack 1 — Brute force login
 
@@ -131,9 +131,9 @@
 | **Images**         | ![SQL injection baseline](images/George%20Images/self%20attacks/SqlInjection.png) ![SQL injection single quote](images/George%20Images/self%20attacks/SqlInjectionQuote.png) ![SQL injection always-true](images/George%20Images/self%20attacks/SqlInjectionOrTrue.png)                                                                                                                                                                                                                           |
 | **Corrections**    | None required; database queries are parameterized.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
-## Peer Attacks
+## Peer attacks
 
-### Charles attacking George
+### Peer 1 attacks on peer 2: Charles attacking George
 
 #### Attack 1: Weak Password Policy
 
@@ -195,7 +195,7 @@
 | Images         | N/A                                                                                                                                                                                                                                                                                                                                                                       |
 | Corrections    | Recommended removing stack traces from production HTTP responses and retaining detailed error information only in server-side logs. Pending partner correction.                                                                                                                                                                                                           |
 
-### George attacking Charles
+### Peer 2 attacks on peer 1: George attacking Charles
 
 #### Attack 1 — Brute Force
 
@@ -257,7 +257,7 @@
 | **Images**         | ![Clean error response](images/George%20Images/partner%20attacks/ErrorLeak.png)                                                                                                                                                                             |
 | **Corrections**    | None — errors do not leak internal details. Nice job!                                                                                                                                                                                                       |
 
-## Combined Summary of Learnings
+## Combined summary of learnings
 
 - What classes of vulnerability showed up most across both deployments?
 

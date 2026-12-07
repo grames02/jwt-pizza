@@ -257,7 +257,7 @@
 | **Images**         | ![Clean error response](images/George%20Images/partner%20attacks/ErrorLeak.png)                                                                                                                                                                             |
 | **Corrections**    | None — errors do not leak internal details. Nice job!                                                                                                                                                                                                       |
 
-## Combined summary of learnings
+## Summary of Learnings
 
 - What classes of vulnerability showed up most across both deployments?
 

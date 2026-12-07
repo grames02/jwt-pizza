@@ -155,9 +155,19 @@ _[Partner fills in 5 attack records here.]_
 
 ### Peer 2 (Charles) attacks on Peer 1 (George)
 
+#### Attack 1 — _[title]_
+
+#### Attack 2 — _[title]_
+
+#### Attack 3 — _[title]_
+
+#### Attack 4 — _[title]_
+
+#### Attack 5 — _[title]_
+
 ---
 
-## Combined Summary of Learnings
+## Summary of Learnings
 
 - What classes of vulnerability showed up most across both deployments?
 
@@ -177,9 +187,9 @@ _[Partner fills in 5 attack records here.]_
 
 - What did each of you change to harden your deployment?
 
-  **Our answer:**
-  - George: I followed Charles advice and changed the single character password option.
-  - Charles:
+  **George:** I followed Charles advice and changed the single character password option.
+
+  **Charles:**
 
 - What would you do differently if you were securing a production app?
 
